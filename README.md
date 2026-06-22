@@ -1,2 +1,0 @@
-# BaseDatum
-AI Native Agency
