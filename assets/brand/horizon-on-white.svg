@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<title>BaseDatum</title>
+<rect x="0" y="0" width="64" height="64" fill="#fff"/>
+<path fill="#000" d="M12 36A20 20 0 0 1 52 36ZM15.25 36A16.75 16.75 0 0 0 48.75 36H51.25A19.25 19.25 0 0 1 12.75 36ZM3 34H61V38H3Z"/>
+</svg>
