@@ -20,9 +20,7 @@ One mark in two forms, and the movement between them.
 
 This division of roles is the current decision and may change.
 
-All marks are drawn on a 64 × 64 box as plain paths, no masks. `bd-carnelian*.svg` keeps the
-sketch's variant with the overlap of the two bowls in carnelian `#8f2f1f`; the masters are
-black and white only, with the overlap left open.
+All marks are drawn on a 64 × 64 box as plain paths, no masks, in black and white only.
 
 ## Files
 
@@ -31,7 +29,6 @@ black and white only, with the overlap left open.
 | `horizon.svg`, `bd.svg` | black on transparent |
 | `horizon-dark.svg`, `bd-dark.svg` | white on transparent |
 | `*-on-white.svg`, `*-on-black.svg` | with a square background |
-| `bd-carnelian.svg`, `bd-carnelian-dark.svg` | the carnelian-overlap variant |
 | `mark-animated.svg`, `mark-animated-dark.svg` | the loop, black / white on transparent |
 | `lockup-horizontal*.svg`, `lockup-stacked*.svg` | horizon + BASEDATUM; `-dark` is white |
 | `png/` | marks at 16, 32, 48, 64, 128, 256, 512, 1024 px; lockups at 128 and 512 px tall |
@@ -46,7 +43,18 @@ black and white only, with the overlap left open.
 |------|-----|
 | Black | `#000` |
 | White | `#fff` |
-| Carnelian (variant only) | `#8f2f1f` |
+
+## Family colours
+
+BaseDatum itself (horizon, bd, wordmark) is black and white only. Each product keeps the
+lab's neutrals and takes one accent (decision 2026-12-21).
+
+| Product | Accent on light | Accent on dark | Where |
+|---------|-----------------|----------------|-------|
+| BaseDatum | none | none | black `#000` / white `#fff` only |
+| theuth | carnelian `#8f2f1f` | carnelian `#8f2f1f` | with bone `#e8dcc8` and ink `#1a1612` |
+| orchidb | malachite `#2f5d4a` | malachite `#4a8a6e` | top layer of the stack and the orchid's centre; bone and ink as theuth |
+| tun.zip | lapis `#3c5a86` | lapis `#6f8fc0` | the filled centre dot of the portal only; rings stay black / white |
 
 The project marks in `../projects/` are copies of each project's own masters (theuth:
 `assets/brand/theta-mark-*.svg`; orchidb: `assets/brand/mark*.svg`; tun.zip:

@@ -41,7 +41,6 @@ OUT = ROOT / "assets" / "brand"
 
 BLACK = "#000"
 WHITE = "#fff"
-CARNELIAN = "#8f2f1f"
 THEMES = {"light": {"ink": BLACK, "bg": WHITE}, "dark": {"ink": WHITE, "bg": BLACK}}
 
 WORD = "BASEDATUM"
@@ -79,30 +78,14 @@ def vbar(x, y0, y1, w):  # butt-capped vertical stroke
     return box(x - w / 2, y0, x + w / 2, y1)
 
 
-def lens(c1, c2, cy, r):
-    """Intersection of two equal discs on one horizontal line, clockwise."""
-    m, h = (c1 + c2) / 2, math.sqrt(r * r - ((c2 - c1) / 2) ** 2)
-    return (
-        f"M{fmt(m)} {fmt(cy - h)}A{fmt(r)} {fmt(r)} 0 0 1 {fmt(m)} {fmt(cy + h)}"
-        f"A{fmt(r)} {fmt(r)} 0 0 1 {fmt(m)} {fmt(cy - h)}Z"
-    )
-
-
 # ---------------------------------------------------------------- the two forms
 # Both on a 64 x 64 box, exactly as the approved sketches.
-def bd_ink(with_lens: bool) -> str:
+def bd_ink() -> str:
     """'bd on the line': b and d as mirror images standing on a baseline."""
     d = ring(23, 34, 10, 5) + ring(41, 34, 10, 5)
     d += vbar(10.5, 6, 46.5, 5) + vbar(53.5, 6, 46.5, 5)
     d += hbar(4, 60, 54, 2.5)
-    if with_lens:
-        d += bd_lens()
     return d
-
-
-def bd_lens() -> str:
-    """Overlap of the two bowls (discs of the rings' outer radius)."""
-    return lens(23, 41, 34, 12.5)
 
 
 def horizon_ink() -> str:
@@ -363,7 +346,7 @@ def max_radius(form):
 def tile(px, form, ink, bg, scale_frac, radius_frac=0.0):
     """Square of `px` units: background (optionally rounded) + centred mark;
     the 64-unit box is drawn `scale_frac * px` wide."""
-    d = horizon_ink() if form == "horizon" else bd_ink(False)
+    d = horizon_ink() if form == "horizon" else bd_ink()
     body = rect(0, 0, px, px, bg, px * radius_frac) if bg else ""
     body += placed(d, ink, BOUNDS[form], px / 2, px / 2, px * scale_frac / 64)
     return svg_doc((0, 0, px, px), body)
@@ -382,15 +365,12 @@ def build(contact: Path | None):
         write(OUT / name, svg)
 
     full = (0, 0, 64, 64)
-    forms = {"horizon": horizon_ink(), "bd": bd_ink(False)}
+    forms = {"horizon": horizon_ink(), "bd": bd_ink()}
     for stem, d in forms.items():
         master(f"{stem}.svg", svg_doc(full, path(d, BLACK)))
         master(f"{stem}-dark.svg", svg_doc(full, path(d, WHITE)))
         master(f"{stem}-on-white.svg", svg_doc(full, rect(0, 0, 64, 64, WHITE) + path(d, BLACK)))
         master(f"{stem}-on-black.svg", svg_doc(full, rect(0, 0, 64, 64, BLACK) + path(d, WHITE)))
-    # The sketch's variant: the overlap of the bowls in carnelian, under the ink.
-    master("bd-carnelian.svg", svg_doc(full, path(bd_lens(), CARNELIAN) + path(forms["bd"], BLACK)))
-    master("bd-carnelian-dark.svg", svg_doc(full, path(bd_lens(), CARNELIAN) + path(forms["bd"], WHITE)))
     master("mark-animated.svg", animated_svg(BLACK))
     master("mark-animated-dark.svg", animated_svg(WHITE))
     lockups = {}
@@ -401,7 +381,7 @@ def build(contact: Path | None):
             master(f"lockup-{kind}{suffix}.svg", svg)
 
     png = OUT / "png"
-    for name in ("horizon", "horizon-dark", "bd", "bd-dark", "bd-carnelian", "bd-carnelian-dark"):
+    for name in ("horizon", "horizon-dark", "bd", "bd-dark"):
         for px in (16, 32, 48, 64, 128, 256, 512, 1024):
             write(png / f"{name}-{px}.png", render(masters[f"{name}.svg"], px))
     for (kind, theme), (svg, view) in lockups.items():
@@ -492,7 +472,7 @@ def contact_sheet(masters):
         for px, sc in ((32, 4), (16, 8)):
             x = image(x, top, render(svg, px), px, px, sc)
 
-    for stem in ("horizon", "bd", "bd-carnelian", "mark-animated"):
+    for stem in ("horizon", "bd", "mark-animated"):
         mark_row(f"{stem}.svg", WHITE, BLACK)
         mark_row(f"{stem}-dark.svg", BLACK, WHITE)
     for name in ("horizon-on-white.svg", "horizon-on-black.svg", "bd-on-white.svg", "bd-on-black.svg"):
