@@ -24,13 +24,15 @@
       <a href="https://theuth.io"><code>theuth</code></a>
     </td>
     <td align="center" width="200">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BaseDatum/.github/main/assets/projects/orchidb-dark.svg">
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BaseDatum/.github/main/assets/projects/orchidb.svg">
-        <img alt="orchidb" src="https://raw.githubusercontent.com/BaseDatum/.github/main/assets/projects/orchidb.svg" width="72" height="72">
-      </picture>
+      <a href="https://privatebase.io">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BaseDatum/.github/main/assets/projects/privatebase-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BaseDatum/.github/main/assets/projects/privatebase.svg">
+          <img alt="Private Base" src="https://raw.githubusercontent.com/BaseDatum/.github/main/assets/projects/privatebase.svg" width="72" height="72">
+        </picture>
+      </a>
       <br><br>
-      <code>orchidb</code>
+      <a href="https://privatebase.io"><code>privatebase</code></a>
     </td>
     <td align="center" width="200">
       <a href="https://tun.zip">
