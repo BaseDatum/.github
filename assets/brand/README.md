@@ -55,7 +55,8 @@ lab's neutrals and takes one accent (decision 2026-12-21).
 | theuth | carnelian `#8f2f1f` | carnelian `#8f2f1f` | with bone `#e8dcc8` and ink `#1a1612` |
 | Private Base | carnelian `#8f2f1f` | carnelian `#e06f5c` | corona of the Horizon base mark; bone and ink as theuth |
 | tun.zip | lapis `#3c5a86` | lapis `#6f8fc0` | the filled centre dot of the portal only; rings stay black / white |
+| Arxiph | faience `#0b5d63` | faience `#44c4c0` | eclipse ring and diamond bead; bone and ink as theuth |
 
 The project marks in `../projects/` are copies of each project's own masters (theuth:
 `assets/brand/theta-mark-*.svg`; Private Base: `assets/brand/mark*.svg`; tun.zip:
-`site/brand/tunzip-mark-l-*.svg`); they belong to those projects.
+`site/brand/tunzip-mark-l-*.svg`; Arxiph: `assets/brand/src/mark-L-*.svg`); they belong to those projects.
